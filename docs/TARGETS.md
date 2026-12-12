@@ -45,9 +45,12 @@ The site is final when a phone-sized browser and a crawler can both use it well:
 - [x] Richer Marathi intro on Home and About
 - [x] Contact / booking section (Instagram + optional mailto) if requested
 - [x] Floating official enquiry CTA + structured booking drawer (email, copy, Instagram, WhatsApp-ready config)
+- [x] Non-overlapping floating dock with Move-to-Top button and footer auto-clearance (`Etora Web Studio` link unobstructed)
+- [x] Dedicated Ad Films & Commercials showcase (`Election Commission`, `Loksatta`, `India Font`, `Opel Lift`), named plays, early TV & FTII credits (`@actors_of_lalitkalakendra`)
 - [x] Golden Awards Laurels showcase for MATA Sanman and Star Pravah Parivar Puraskar on Home and About
-- [x] One-click downloadable PR & Casting Media Kit (2-page A4 PDF) with portraits, bio, and filmography
+- [x] One-click downloadable PR & Casting Media Kit (2-page A4 PDF) with portraits, bio, ad films, and filmography
 - [x] Lightweight responsive Video Modal for Star Pravah promos and Rivanawayali trailer (lazy iframe on click)
+- [x] Lightweight 2.5D hero portrait tilt, scroll reveals, and laurel sheen (`prefers-reduced-motion` safe)
 - [x] Official footer: copyright, credits, quick links; events email on Work and About (separate from family)
 - [x] Keep `src/data.js` as the only credits list; add new shows there first
 - [x] Swap in the 10 Sep 2026 WhatsApp album once the actual image files are exported (zip was chat text only)

@@ -1,8 +1,8 @@
 import { mediaKit } from '../data'
 
-export default function MediaKitBand({ id = 'media-kit' }) {
+export default function MediaKitBand({ id = 'media-kit', compact = false }) {
   return (
-    <section className="media-kit-band" id={id}>
+    <section className={`media-kit-band ${compact ? 'is-compact' : ''}`} id={id} data-reveal>
       <div className="media-kit-copy">
         <p className="kicker">Press & casting</p>
         <h2>{mediaKit.title}</h2>

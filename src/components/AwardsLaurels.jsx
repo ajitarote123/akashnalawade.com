@@ -58,7 +58,7 @@ export default function AwardsLaurels({ heading = 'Honours & recognition', compa
   return (
     <div className={`laurels-grid ${compact ? 'laurels-compact' : ''}`} aria-label={heading}>
       {awards.map((item) => (
-        <article className="laurel-card" key={item.id}>
+        <article className="laurel-card" key={item.id} data-reveal>
           <LaurelWreath year={item.year} />
           <div className="laurel-body">
             <p className="laurel-kicker">

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import AwardsLaurels from '../components/AwardsLaurels'
 import Ext from '../components/Ext'
 import { useSiteModals } from '../components/SiteModalContext'
-import { appearances, facts, gallery, links, mediaKit, site, timeline } from '../data'
+import { appearances, facts, gallery, links, site, timeline } from '../data'
 
 export default function About() {
   const [activeImageIndex, setActiveImageIndex] = useState(null)
@@ -50,9 +50,9 @@ export default function About() {
           />
         </div>
         <div>
-          <p className="kicker">Biography</p>
+          <p className="kicker">Biography · {site.fullName}</p>
           <h1 lang="mr">आकाश नलावडे</h1>
-          <p className="english-name">From Pune theatre to television and cinema</p>
+          <p className="english-name">From Pune theatre to television, cinema, and ad films</p>
           <p className="lede lede-mr" lang="mr">
             आकाश नलावडे यांचा जन्म ८ सप्टेंबर १९९१ रोजी पुण्यात झाला.
             चित्रपटसृष्टीतील कुटुंबाचा आधार नसताना त्यांनी ललित कला केंद्रात
@@ -73,8 +73,8 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section">
-        <dl className="facts">
+      <section className="section" data-reveal>
+        <dl className="facts facts-six">
           {facts.map((item) => (
             <div className="fact" key={item.label}>
               <dt>{item.label}</dt>
@@ -187,10 +187,10 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section" style={{ paddingTop: 0 }}>
+      <section className="section" style={{ paddingTop: 0 }} data-reveal>
         <div className="section-head">
           <h2>Recognition</h2>
-          <p>Awards and the first lead, as reported.</p>
+          <p>Awards and key screen milestones, as reported.</p>
         </div>
         <AwardsLaurels compact />
         <div className="timeline recognition-timeline">
@@ -208,24 +208,22 @@ export default function About() {
         </div>
       </section>
 
-      <section className="enquiry-box" id="enquire">
+      <section className="enquiry-box" id="enquire" data-reveal>
         <p className="kicker">Appearances</p>
         <h2>Enquiries</h2>
         <p>
-          For public appearances and brand associations, write to{' '}
-          <a href={site.emailHref}>{site.email}</a>.
+          For public appearances, brand campaigns, and press, write to{' '}
+          <a href={site.emailHref}>{site.email}</a> or visit the{' '}
+          <a href="/work/#contact">Work enquiries section</a>.
         </p>
         <div className="actions">
-          <button type="button" className="btn btn-primary" onClick={openBooking}>
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={() => openBooking('appearance')}
+          >
             Direct Enquiry
           </button>
-          <a
-            className="btn btn-ghost"
-            href={mediaKit.href}
-            download={mediaKit.filename}
-          >
-            PR &amp; Casting Kit (PDF)
-          </a>
         </div>
       </section>
 

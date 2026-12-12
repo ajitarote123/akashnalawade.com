@@ -25,8 +25,9 @@ export default function Credits() {
         <h2>Words</h2>
         <p>
           Biography and credits follow interviews, Star Pravah coverage,
-          series pages, and {site.name}’s own notes. Short quoted lines
-          are attributed on the page where they appear.
+          series pages, the Lalit Kala Kendra alumni archive, and{' '}
+          {site.name}’s own notes. Short quoted lines are attributed on the page
+          where they appear.
         </p>
 
         <h2>Design and development</h2>

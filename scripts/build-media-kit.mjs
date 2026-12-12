@@ -3,7 +3,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import zlib from 'node:zlib'
-import { awards, facts, films, site, works } from '../src/data.js'
+import { adFilms, awards, films, site, works } from '../src/data.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const rootDir = path.resolve(__dirname, '..')
@@ -309,9 +309,9 @@ function buildPdf(assets) {
   p1.labelScaled('mr_name_header', 34, H - 62, 24)
   p1.text('AKASH NALAWADE', 36, H - 86, 'F4', 21, '#F4EADC', 0.8)
 
-  p1.text('Marathi Television, Film & Theatre Actor', 356, H - 48, 'F5', 11, '#E8DCC8')
-  p1.text('Born 8 September 1991  ·  Pune, Maharashtra', 370, H - 66, 'F1', 8.5, '#B5A594')
-  p1.text('Lalit Kala Kendra (SPPU)  ·  Star Pravah Lead', 372, H - 82, 'F1', 8.5, '#C4A35A')
+  p1.text('Marathi Television, Film & Commercial Actor', 350, H - 48, 'F5', 11, '#E8DCC8')
+  p1.text('Born 8 Sep 1991  ·  Height 5\'9"  ·  Mumbai & Pune', 348, H - 66, 'F1', 8.3, '#B5A594')
+  p1.text('Lalit Kala Kendra (SPPU)  ·  Marathi · Hindi · English', 348, H - 82, 'F1', 8.3, '#C4A35A')
 
   // Upper Two Columns
   // Left Portrait (x=36..234, w=198, h=248 -> top y=714, bottom y=466)
@@ -327,44 +327,46 @@ function buildPdf(assets) {
   p1.text('From Pune Theatre to Lead Television', rx, 684, 'F4', 16.5, '#16100C')
   p1.line(rx, 676, rx + rw, 676, '#C4A35A', 0.6)
 
-  // Quick facts grid (2x2 boxes)
+  // Quick facts grid (3x2 boxes)
   const factItems = [
-    ['BIRTHDATE', '8 September 1991'],
-    ['HOMETOWN', 'Pune, Maharashtra'],
+    ['FULL NAME', 'Akash Shankar Nalawade'],
+    ['BORN / HEIGHT', '8 Sep 1991  ·  5\'9" (175 cm)'],
+    ['BASE', 'Mumbai & Pune'],
+    ['LANGUAGES', 'Marathi, Hindi, English'],
     ['TRAINING', 'Lalit Kala Kendra, SPPU'],
-    ['BREAKOUT & LEAD', 'Pashya (2020) · Satya (2024)'],
+    ['CRAFT', 'Actor · Writer · Lyricist · Director'],
   ]
   factItems.forEach((item, idx) => {
     const col = idx % 2
     const row = Math.floor(idx / 2)
     const fx = rx + col * 155
-    const fy = 640 - row * 34
-    p1.rect(fx, fy, 149, 29, '#F2EADF', '#D9C7A3', 0.6)
-    p1.text(item[0], fx + 8, fy + 18, 'F2', 6.4, '#7A2433', 1.0)
-    p1.text(item[1], fx + 8, fy + 6, 'F4', 9.0, '#16100C')
+    const fy = 643 - row * 28
+    p1.rect(fx, fy, 149, 25, '#F2EADF', '#D9C7A3', 0.6)
+    p1.text(item[0], fx + 7, fy + 15.5, 'F2', 5.9, '#7A2433', 0.9)
+    p1.text(item[1], fx + 7, fy + 5, 'F4', 8.4, '#16100C')
   })
 
   // Bio paragraphs
   const bio1 =
-    'Raised in Pune outside the film industry, Akash Nalawade earned a commerce degree at Kaveri College before formal theatre (Natyashastra) training at Lalit Kala Kendra, Savitribai Phule Pune University.'
+    'Raised in Pune outside the film industry, Akash Shankar Nalawade earned a commerce degree at Kaveri College before formal Natyashastra theatre training at Lalit Kala Kendra, Savitribai Phule Pune University.'
   const bio2 =
-    'Following Marathi theatre and television commercials, he broke through on Star Pravah as Pashya in Sahkutumb Sahaparivar (1,000 episodes), appeared in Rivanawayali (2022), and headlined Sadhi Manasa (693 episodes) as Satya.'
+    'Following stage plays, early TV, and commercials, he broke through as Pashya in Sahkutumb Sahaparivar (1,000 eps), featured in Rivanawayali (2022), and headlined Sadhi Manasa (693 eps) as Satya.'
 
-  let bioY = 588
+  let bioY = 569
   for (const para of [bio1, bio2]) {
-    const lines = wrapText(para, rw, 9.4, 'Times')
+    const lines = wrapText(para, rw, 9.1, 'Times')
     for (const ln of lines) {
-      p1.text(ln, rx, bioY, 'F3', 9.4, '#2A2018')
-      bioY -= 12.2
+      p1.text(ln, rx, bioY, 'F3', 9.1, '#2A2018')
+      bioY -= 11.4
     }
-    bioY -= 6
+    bioY -= 4
   }
 
   // Quote callout
-  p1.rect(rx, 444, rw, 42, '#F4EDE1', '#DFCFAF', 0.5)
-  p1.rect(rx, 444, 3, 42, '#7A2433')
-  p1.text('"Pashya received a lot of love. That role took me into people\'s', rx + 11, 470, 'F5', 9.3, '#16100C')
-  p1.text('homes. I hope Satya finds the same love."  —  Akash Nalawade', rx + 11, 456, 'F5', 9.3, '#7A2433')
+  p1.rect(rx, 444, rw, 36, '#F4EDE1', '#DFCFAF', 0.5)
+  p1.rect(rx, 444, 3, 36, '#7A2433')
+  p1.text('"Pashya received a lot of love. That role took me into people\'s', rx + 11, 466, 'F5', 9.1, '#16100C')
+  p1.text('homes. I hope Satya finds the same love."  —  Akash Nalawade', rx + 11, 453, 'F5', 9.1, '#7A2433')
 
   // Section: Awards & Laurels (y: 266..420)
   p1.text('HONOURS & RECOGNITION', 36, 412, 'F2', 7.8, '#7A2433', 1.5)
@@ -414,19 +416,20 @@ function buildPdf(assets) {
     p1.link(ac.x, cy, cw, ch, ac.uri)
   }
 
-  // Career Metrics Strip (y: 168..248)
+  // Career Metrics Strip (4-up)
   p1.text('CAREER SNAPSHOT', 36, 246, 'F2', 7.8, '#7A2433', 1.5)
   const metrics = [
-    ['1,000 EPISODES', 'Sahkutumb Sahaparivar', '2020 - 2023  ·  Breakout role (Pashya)'],
-    ['693 EPISODES', 'Sadhi Manasa (Lead)', '2024 - 2026  ·  Headline role (Satya)'],
-    ['FEATURE FILM', 'Rivanawayali (UA)', '2022 Release  ·  Role: Rajesh Deshpande'],
+    ['1,000 EPISODES', 'Sahkutumb Sahaparivar', '2020-23 · Pashya'],
+    ['693 EPISODES', 'Sadhi Manasa (Lead)', '2024-26 · Satya'],
+    ['FEATURE FILM', 'Rivanawayali (UA)', '2022 · Rajesh Deshpande'],
+    ['4 AD CAMPAIGNS', 'TVC & Web Films', 'Election Comm. · Loksatta +'],
   ]
   metrics.forEach((m, i) => {
-    const mx = 36 + i * 179
-    p1.rect(mx, 174, 169, 62, '#F2EADF', '#D9C7A3', 0.7)
-    p1.text(m[0], mx + 10, 218, 'F2', 8.5, '#7A2433', 1.0)
-    p1.text(m[1], mx + 10, 200, 'F4', 11.2, '#16100C')
-    p1.text(m[2], mx + 10, 185, 'F1', 7.6, '#5A4B3D')
+    const mx = 36 + i * 133.5
+    p1.rect(mx, 174, 125.5, 62, '#F2EADF', '#D9C7A3', 0.7)
+    p1.text(m[0], mx + 8, 218, 'F2', 7.4, '#7A2433', 0.8)
+    p1.text(m[1], mx + 8, 200, 'F4', 9.8, '#16100C')
+    p1.text(m[2], mx + 8, 185, 'F1', 7.0, '#5A4B3D')
   })
 
   // Official Contact Box (y: 52..154)
@@ -501,48 +504,63 @@ function buildPdf(assets) {
     {
       img: 'img_temple',
       mrKey: 'mr_theatre',
-      kicker: 'STAGE, COMMERCIALS & SHORT FILM  ·  PUNE & MUMBAI',
-      title: 'Marathi Theatre, Commercials & Tears (2018)',
-      desc: 'Trained at Lalit Kala Kendra (Gurukul), SPPU. Acted in Marathi repertory and experimental plays, television commercials, and short film Tears (2018, Amit; IMDb nm9813534).',
-      meta: 'Degree: Natyashastra (SPPU)  ·  Full filmography: imdb.com/name/nm9813534/',
+      kicker: 'STAGE, EARLY TV & INDEPENDENT FILMS  ·  PUNE & MUMBAI',
+      title: 'Theatre, Early Serials & FTII / Short Films',
+      desc: 'Plays: Goshticha Gosthichi Goshta, The Seagull, A Midsummer Night\'s Dream, Aadikatha, Vedya Kavita. Early TV: Dr. Babasaheb Ambedkar (Star Pravah), Special Police Force (Fakt Marathi).',
+      meta: 'Independent & Short Films: Chireband (FTII)  ·  Tears (2018, Amit; IMDb nm9813534)',
     },
   ]
 
-  let cy = H - 204
+  let cy = H - 196
   for (const cr of creditRows) {
-    const rowH = 84
+    const rowH = 78
     p2.rect(36, cy, W - 72, rowH, '#F3ECE0', '#DFCFAF', 0.6)
-    p2.rect(44, cy + 7, 98, 70, '#1A120E', '#C4A35A', 0.75)
+    p2.rect(44, cy + 6, 94, 66, '#1A120E', '#C4A35A', 0.75)
     if (cr.wideImg) {
-      p2.image(cr.img, 45, cy + 15, 96, 54)
+      p2.image(cr.img, 45, cy + 13, 92, 52)
     } else {
-      p2.image(cr.img, 45, cy + 8, 96, 68)
+      p2.image(cr.img, 45, cy + 7, 92, 64)
     }
 
-    const tx = 154
-    const tw = W - 72 - 126
-    p2.text(cr.kicker, tx, cy + 68, 'F2', 6.8, '#7A2433', 0.9)
-    p2.text(cr.title, tx, cy + 52, 'F4', 11.8, '#16100C')
+    const tx = 148
+    const tw = W - 72 - 120
+    p2.text(cr.kicker, tx, cy + 63, 'F2', 6.5, '#7A2433', 0.9)
+    p2.text(cr.title, tx, cy + 48, 'F4', 11.4, '#16100C')
     const mrMeta = xObjIds[cr.mrKey]
-    const mrH = 12
+    const mrH = 11.5
     const mrW = (mrMeta.w / mrMeta.h) * mrH
-    p2.image(cr.mrKey, W - 46 - mrW, cy + 50, mrW, mrH)
+    p2.image(cr.mrKey, W - 46 - mrW, cy + 46, mrW, mrH)
 
-    const dLines = wrapText(cr.desc, tw, 8.6, 'Times')
-    let dy = cy + 38
+    const dLines = wrapText(cr.desc, tw, 8.3, 'Times')
+    let dy = cy + 35
     for (const dl of dLines.slice(0, 2)) {
-      p2.text(dl, tx, dy, 'F3', 8.6, '#2A2018')
-      dy -= 11
+      p2.text(dl, tx, dy, 'F3', 8.3, '#2A2018')
+      dy -= 10.2
     }
-    p2.text(cr.meta, tx, cy + 10, 'F1', 7.3, '#5A4B3D')
-    cy -= 94
+    p2.text(cr.meta, tx, cy + 8, 'F1', 7.1, '#5A4B3D')
+    cy -= 86
   }
 
-  // Section 2: Approved Headshots & Looks (4-up 4:5 grid)
-  const galTop = 342
-  p2.text('APPROVED HEADSHOTS & CASTING LOOKS', 36, galTop, 'F2', 7.8, '#7A2433', 1.5)
-  p2.text('Editorial, Classic & Contemporary Looks', 36, galTop - 19, 'F4', 15.5, '#16100C')
-  p2.line(36, galTop - 26, W - 36, galTop - 26, '#C4A35A', 0.6)
+  // Section 2: Ad Films & Commercials (y: 306..384)
+  const adTop = 372
+  p2.text('AD FILMS & BRAND COMMERCIALS', 36, adTop, 'F2', 7.6, '#7A2433', 1.4)
+  p2.line(36, adTop - 6, W - 36, adTop - 6, '#C4A35A', 0.6)
+  adFilms.forEach((ad, idx) => {
+    const aw = 123.5
+    const ag = 9.7
+    const ax = 36 + idx * (aw + ag)
+    const ay = 314
+    p2.rect(ax, ay, aw, 46, '#F2EADF', '#D9C7A3', 0.6)
+    p2.text(ad.format.toUpperCase().replace('TELEVISION COMMERCIAL (TVC)', 'TVC').replace('DIGITAL WEB FILM', 'WEB FILM'), ax + 8, ay + 33, 'F2', 6.3, '#7A2433', 0.8)
+    p2.text(ad.brand, ax + 8, ay + 19, 'F4', 10.5, '#16100C')
+    p2.text(ad.category, ax + 8, ay + 7, 'F1', 6.8, '#5A4B3D')
+  })
+
+  // Section 3: Approved Headshots & Looks (4-up 4:5 grid)
+  const galTop = 294
+  p2.text('APPROVED HEADSHOTS & CASTING LOOKS', 36, galTop, 'F2', 7.6, '#7A2433', 1.4)
+  p2.text('Editorial, Classic & Contemporary Looks', 36, galTop - 17, 'F4', 14.5, '#16100C')
+  p2.line(36, galTop - 23, W - 36, galTop - 23, '#C4A35A', 0.6)
 
   const looks = [
     { img: 'img_studio', title: 'Studio Portrait', sub: 'Formal Red & Black' },
@@ -552,23 +570,23 @@ function buildPdf(assets) {
   ]
   const cardW = 122
   const cardGap = 11.7
-  const picH = 152
-  const boxY = 122
+  const picH = 126
+  const boxY = 114
 
   looks.forEach((lk, i) => {
     const lx = 36 + i * (cardW + cardGap)
-    p2.rect(lx, boxY, cardW, picH + 28, '#16100C', '#C4A35A', 0.8)
-    p2.image(lk.img, lx + 1, boxY + 28, cardW - 2, picH - 1)
-    p2.text(lk.title, lx + 8, boxY + 16, 'F4', 9.2, '#F4EADC')
-    p2.text(lk.sub, lx + 8, boxY + 6, 'F1', 7.0, '#C4A35A')
+    p2.rect(lx, boxY, cardW, picH + 26, '#16100C', '#C4A35A', 0.8)
+    p2.image(lk.img, lx + 1, boxY + 26, cardW - 2, picH - 1)
+    p2.text(lk.title, lx + 8, boxY + 15, 'F4', 9.0, '#F4EADC')
+    p2.text(lk.sub, lx + 8, boxY + 5, 'F1', 6.8, '#C4A35A')
   })
 
   p2.text(
     'Note: All portraits approved by Akash Nalawade for press, editorial features, and casting consideration.',
     36,
-    102,
+    98,
     'F5',
-    8.4,
+    8.2,
     '#5A4B3D'
   )
 

@@ -2,10 +2,19 @@ import ContactBand from '../components/ContactBand'
 import Ext from '../components/Ext'
 import MediaKitBand from '../components/MediaKitBand'
 import { useSiteModals } from '../components/SiteModalContext'
-import { films, links, site, works } from '../data'
+import {
+  adFilms,
+  earlyTv,
+  films,
+  independentFilms,
+  links,
+  site,
+  theatrePlays,
+  works,
+} from '../data'
 
 export default function Work() {
-  const { openVideo } = useSiteModals()
+  const { openVideo, openBooking } = useSiteModals()
   return (
     <>
       <section className="page-hero">
@@ -13,20 +22,20 @@ export default function Work() {
         <h1>Selected work</h1>
         <p className="lede lede-mr" lang="mr">
           दूरचित्रवाणीवर पदार्पण पश्या म्हणून; नंतर सत्या ही मुख्य भूमिका.
-          चित्रपटामध्ये ‘रिवणावायली’. मालिकांपूर्वी: मराठी नाटके, प्रायोगिक
-          रंगभूमी आणि जाहिराती.
+          चित्रपटामध्ये ‘रिवणावायली’. तसेच विविध जाहिराती, मराठी व जागतिक
+          रंगभूमीवरील नाटके आणि स्वतंत्र लघुपट.
         </p>
         <p className="lede">
-          Television breakthrough as Pashya, lead role as Satya, and feature
-          film appearance in <em>Rivanawayali</em>. Before the dailies: Marathi
-          theatre, experimental plays, and commercials. Full listing also on{' '}
+          Television breakthrough as Pashya, lead role as Satya, theatrical
+          feature <em>Rivanawayali</em>, television and web ad films, and Marathi
+          stage productions. Full listing also on{' '}
           <Ext href={site.imdb}>IMDb</Ext>.
         </p>
       </section>
 
       <section className="section" style={{ paddingTop: 0 }}>
         {works.map((show) => (
-          <article className="work-block" key={show.slug} id={show.slug}>
+          <article className="work-block" key={show.slug} id={show.slug} data-reveal>
             <div className="poster">
               <img
                 src={show.image}
@@ -94,7 +103,7 @@ export default function Work() {
         ))}
 
         {films.map((film) => (
-          <article className="work-block" key={film.slug} id={film.slug}>
+          <article className="work-block" key={film.slug} id={film.slug} data-reveal>
             <div className="poster">
               <img
                 src={film.image}
@@ -163,7 +172,46 @@ export default function Work() {
           </article>
         ))}
 
-        <article className="work-block" id="theatre">
+        <section className="ad-films-section" id="ad-films" data-reveal>
+          <div className="section-head">
+            <div>
+              <p className="kicker">Commercials &amp; Brand Campaigns</p>
+              <h2>Ad films</h2>
+              <p className="ad-films-mr" lang="mr">
+                जाहिरात चित्रपट व ब्रँड मोहिमा
+              </p>
+            </div>
+            <p>
+              Broadcast television commercials (TVC) and digital brand films.
+              Available for commercial campaigns and product associations.
+            </p>
+          </div>
+          <div className="ad-grid">
+            {adFilms.map((ad) => (
+              <article className="ad-card" key={ad.slug}>
+                <p className="ad-format">{ad.format}</p>
+                <h3>{ad.brand}</h3>
+                <p className="ad-category">{ad.category}</p>
+                <p className="ad-note">{ad.note}</p>
+              </article>
+            ))}
+          </div>
+          <div className="ad-films-cta">
+            <p>
+              Planning a television commercial, digital brand spot, or campaign
+              endorsement?
+            </p>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => openBooking('brand')}
+            >
+              Brand Association Enquiry
+            </button>
+          </div>
+        </section>
+
+        <article className="work-block" id="theatre" data-reveal>
           <div className="poster">
             <img
               src="/images/akash-temple.jpg"
@@ -173,36 +221,62 @@ export default function Work() {
               loading="lazy"
             />
             <div className="poster-label">
-              <span>Stage · Training</span>
+              <span>Stage · Early TV · FTII</span>
               <strong lang="mr">नाट्य</strong>
             </div>
           </div>
           <div className="work-copy">
-            <p className="kicker">Before television</p>
-            <h2>Theatre and commercials</h2>
+            <p className="kicker">Stage &amp; Early Credits</p>
+            <h2>Theatre, early TV, and independent films</h2>
             <p className="role">
-              <Ext href={links.lalitKala}>Lalit Kala Kendra, Pune</Ext>
+              <Ext href={links.lalitKala}>Lalit Kala Kendra (Gurukul), SPPU</Ext>
             </p>
             <p>
-              Akash trained at Pune’s Lalit Kala Kendra and holds a theatre
-              degree from{' '}
-              <Ext href={links.sppu}>Savitribai Phule Pune University</Ext>.
-              He acted in Marathi plays — including experimental work — and
-              appeared in television commercials before{' '}
-              <Ext href={links.sahkutumb}>Sahkutumb Sahaparivar</Ext> became
-              his first serial. IMDb also lists a 2018 short,{' '}
-              <Ext href={site.imdb}>
-                <em>Tears</em>
+              Akash holds a theatre degree (Natyashastra) from Savitribai Phule
+              Pune University, working across acting, writing, Marathi lyric
+              writing, and stage direction. Listed on his{' '}
+              <Ext href={links.lalitKalaAlumniPost}>
+                Lalit Kala Kendra alumni dossier
               </Ext>
-              , as Amit.
+              :
             </p>
+            <p className="sub-label">Selected stage plays</p>
+            <ul className="chips">
+              {theatrePlays.map((play) => (
+                <li key={play}>{play}</li>
+              ))}
+            </ul>
+            <ul className="detail-list">
+              {earlyTv.map((tv) => (
+                <li key={tv.title}>
+                  <strong>Early TV</strong>
+                  <span>
+                    {tv.title} ({tv.channel})
+                  </span>
+                </li>
+              ))}
+              {independentFilms.map((ind) => (
+                <li key={ind.title}>
+                  <strong>Short / FTII</strong>
+                  <span>
+                    {ind.href ? (
+                      <Ext href={ind.href}>{ind.title}</Ext>
+                    ) : (
+                      ind.title
+                    )}{' '}
+                    — {ind.banner}
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
         </article>
       </section>
 
-      <MediaKitBand />
-
-      <ContactBand />
+      <div className="work-bottom-grid">
+        <MediaKitBand compact />
+        <ContactBand compact />
+      </div>
     </>
   )
 }

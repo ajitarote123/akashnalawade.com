@@ -2,11 +2,17 @@ import { useEffect, useState } from 'react'
 import Ext from './Ext'
 import { booking, mediaKit, site } from '../data'
 
-export default function BookingModal({ isOpen, onClose }) {
-  const [selectedType, setSelectedType] = useState(booking.inquiryTypes[0].id)
+export default function BookingModal({ isOpen, initialType = 'appearance', onClose }) {
+  const [selectedType, setSelectedType] = useState(initialType || booking.inquiryTypes[0].id)
   const [senderName, setSenderName] = useState('')
   const [eventDetails, setEventDetails] = useState('')
   const [copied, setCopied] = useState(false)
+
+  useEffect(() => {
+    if (isOpen && initialType) {
+      setSelectedType(initialType)
+    }
+  }, [isOpen, initialType])
 
   useEffect(() => {
     if (!isOpen) return

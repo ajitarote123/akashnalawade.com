@@ -1,8 +1,14 @@
 export const site = {
   name: 'Akash Nalawade',
+  fullName: 'Akash Shankar Nalawade',
   nameMr: 'आकाश नलावडे',
-  tagline: 'Marathi television and film actor',
+  fullNameMr: 'आकाश शंकर नलावडे',
+  tagline: 'Marathi television, film and theatre actor',
   taglineMr: 'मराठी दूरचित्रवाणी व चित्रपट अभिनेता',
+  height: "5'9\" (175 cm)",
+  base: 'Mumbai & Pune',
+  languages: 'Marathi, Hindi, English',
+  disciplines: ['Actor', 'Writer', 'Marathi Lyricist', 'Theatre Director'],
   url: 'https://akashnalawade.com',
   instagram: 'https://www.instagram.com/akash_nalawade_official/',
   instagramHandle: '@akash_nalawade_official',
@@ -37,6 +43,7 @@ export const links = {
   rivanawayaliTrailer: 'https://www.youtube.com/watch?v=Lxm0MdVyMpw',
   starPravahYouTube: 'https://www.youtube.com/@StarPravah',
   hotstar: 'https://www.hotstar.com/',
+  lalitKalaAlumniPost: 'https://www.instagram.com/p/CQY_KRXJaYN/',
 }
 
 export const studio = {
@@ -54,9 +61,11 @@ export const studio = {
 
 export const facts = [
   { label: 'Born', value: '8 September 1991' },
-  { label: 'Hometown', value: 'Pune, Maharashtra', href: links.pune },
+  { label: 'Height', value: '5′9″ (175 cm)' },
+  { label: 'Base', value: 'Pune & Mumbai', href: links.pune },
+  { label: 'Languages', value: 'Marathi, Hindi, English' },
   { label: 'Training', value: 'Lalit Kala Kendra, SPPU', href: links.sppu },
-  { label: 'Debut', value: 'Sahkutumb Sahaparivar, 2020', href: links.sahkutumb },
+  { label: 'Craft', value: 'Actor · Writer · Lyricist · Director' },
 ]
 
 export const timeline = [
@@ -71,13 +80,13 @@ export const timeline = [
     body: 'Completed a commerce degree at Kaveri College, then chose acting. Formal training at Lalit Kala Kendra (Gurukul), Savitribai Phule Pune University, with a degree in theatre (natyashastra).',
   },
   {
-    year: 'Theatre',
-    title: 'Marathi plays first',
-    body: 'Worked in Marathi theatre and experimental plays, and appeared in television commercials, before a lead television break.',
+    year: 'Theatre & TV',
+    title: 'Stage plays, commercials, and early television',
+    body: 'Performed in Marathi and world classics including Goshticha Gosthichi Goshta, The Seagull, A Midsummer Night’s Dream, Aadikatha, and Vedya Kavita; appeared in ad films and early television including Dr. Babasaheb Ambedkar and Special Police Force, alongside the FTII film Chireband and short film Tears.',
   },
   {
     year: '2020',
-    title: 'Television debut as Pashya',
+    title: 'Television breakthrough as Pashya',
     body: 'Cast in Star Pravah’s family drama Sahkutumb Sahaparivar as Prashant “Pashya” More. The role made him a household name across Maharashtra.',
   },
   {
@@ -186,24 +195,78 @@ export const films = [
   },
 ]
 
+export const adFilms = [
+  {
+    slug: 'election-commission',
+    brand: 'Election Commission',
+    format: 'Television Commercial (TVC)',
+    category: 'Civic & Public Awareness',
+    note: 'Broadcast television awareness spot.',
+  },
+  {
+    slug: 'loksatta',
+    brand: 'Loksatta',
+    format: 'Television Commercial (TVC)',
+    category: 'Print & Media Campaign',
+    note: 'Brand television campaign for the Marathi daily.',
+  },
+  {
+    slug: 'india-font',
+    brand: 'India Font',
+    format: 'Digital Web Film',
+    category: 'Typography & Software',
+    note: 'Digital commercial for Devanagari calligraphy software.',
+  },
+  {
+    slug: 'opel-lift',
+    brand: 'Opel Lift',
+    format: 'Digital Web Film',
+    category: 'Engineering & Mobility',
+    note: 'Commercial digital film.',
+  },
+]
+
+export const theatrePlays = [
+  'Goshticha Gosthichi Goshta',
+  'The Seagull',
+  'A Midsummer Night’s Dream',
+  'Aadikatha',
+  'Vedya Kavita',
+]
+
+export const earlyTv = [
+  {
+    title: 'Dr. Babasaheb Ambedkar',
+    channel: 'Star Pravah',
+    note: 'Early television appearance prior to Sahkutumb Sahaparivar.',
+  },
+  {
+    title: 'Special Police Force',
+    channel: 'Fakt Marathi',
+    note: 'Television series appearance.',
+  },
+]
+
+export const independentFilms = [
+  {
+    title: 'Chireband',
+    banner: 'FTII (Film and Television Institute of India)',
+    note: 'Independent film project at FTII, Pune.',
+  },
+  {
+    title: 'Tears (2018)',
+    banner: 'Short Film · Role: Amit',
+    note: 'Listed on IMDb.',
+    href: site.imdb,
+  },
+]
+
 export const appearances = [
   {
     year: '2022',
     title: 'Rivanawayali (रिवणावायली)',
     body: 'Theatrical feature film release. Akash played Rajesh Deshpande under the direction of Dr. Dineshkumar Kadam.',
     href: links.rivanawayaliBms,
-  },
-  {
-    year: '2022',
-    title: 'MATA Sanman',
-    body: 'Best Supporting Actor for Sahkutumb Sahaparivar (Pashya). Kalidas Auditorium, Mumbai.',
-    href: links.mataSanman,
-  },
-  {
-    year: '2022',
-    title: 'Star Pravah Parivar Puraskar',
-    body: 'Best Siblings, shared with his on-screen brothers from the More household.',
-    href: links.sahkutumb,
   },
   {
     year: '2024',
@@ -293,11 +356,11 @@ export const mediaKit = {
   sizeLabel: 'Printable Dossier',
   updated: 'December 2026',
   includes: [
-    'Biography & Lalit Kala Kendra training',
-    'High-resolution portraits & looks',
-    'Television, film & theatre credits',
-    'MATA Sanman & Star Pravah laurels',
-    'Direct press & appearance channels',
+    'Casting specs (5′9″, Mumbai & Pune, Marathi · Hindi · English)',
+    'High-resolution portraits & screen looks',
+    'TV serials, feature film, FTII & 5 stage plays',
+    'Ad films (Election Commission, Loksatta, India Font, Opel Lift)',
+    'MATA Sanman & Star Pravah laurels + press contact',
   ],
 }
 

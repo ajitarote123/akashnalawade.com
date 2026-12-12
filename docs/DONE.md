@@ -2,6 +2,18 @@
 
 Newest first. Agents append here after each finished task.
 
+## 2026-12-12 — Phase 5: Ad Films, IG Casting Archive Integration, De-duplication, Floating Dock & Lightweight Motion
+
+- What:
+  - **IG Post (`CQY_KRXJaYN`) & Ad Films Integration**: Sourced verified casting specs and credits from `@actors_of_lalitkalakendra` (`instagram.com/p/CQY_KRXJaYN/`, 21 June 2021) into `src/data.js`: full name *Akash Shankar Nalawade*, height `5′9″ (175 cm)`, Mumbai & Pune base, languages (*Marathi, Hindi, English*), creative crafts (*Actor · Writer · Lyricist · Director*), 4 **Ad Films** (*Election Commission* TVC, *Loksatta* TVC, *India Font* Web, *Opel Lift* Web), 5 named stage plays (*Goshticha Gosthichi Goshta*, *The Seagull*, *A Midsummer Night's Dream*, *Aadikatha*, *Vedya Kavita*), early television (*Dr. Babasaheb Ambedkar*, *Special Police Force*), and FTII film *Chireband*. Kept `an.events.collaboration@gmail.com` as the sole public contact and omitted unconfirmed 2021 WIP projects.
+  - **Dedicated Ad Films Showcase & Expanded Work Page**: Added `#ad-films` on `Work.jsx` right below TV/Film with a direct `"Brand Association Enquiry"` button pre-selecting `brand` in `BookingModal.jsx`, expanded `#theatre` into stage/early-TV/FTII credits, and combined `MediaKitBand` + `ContactBand` side by side cleanly in `.work-bottom-grid`.
+  - **Content & Link De-duplication**: Merged Home's duplicate `On screen` and `VideoShowreel` bands into one unified showcase (`Home.jsx`) with inline `Watch clip ▶` modal buttons + compact *Rivanawayali* / *Ad Films* highlight tiles; removed unused `VideoShowreel.jsx` and its CSS; trimmed repeated award entries from `appearances` under `AwardsLaurels` on `About.jsx`; simplified About's `#enquire` block.
+  - **Non-overlapping Floating Dock & Move-to-Top**: Replaced standalone `.floating-cta` with `.floating-dock` in `Layout.jsx` pairing a `44×44px` `Move to top` button (visible after `scrollY > 360`) with the enquiry pill; added `5.5rem` `.site-footer` bottom padding across all breakpoints plus an `IntersectionObserver` compacting the CTA pill when `.site-footer` enters view so the `Etora Web Studio` credit link is never obscured.
+  - **Lightweight Editorial Motion**: Added desktop 2.5D pointer-tilt + warm gold sheen on Home's hero portrait (`Home.jsx`), below-the-fold scroll fade-rise reveals (`Layout.jsx` `[data-reveal]`), and subtle gold sheen sweep on `.laurel-card`, all strictly disabled under `prefers-reduced-motion: reduce`.
+  - **Media Kit PDF v2 & SEO**: Updated `scripts/build-media-kit.mjs` and regenerated `public/Akash-Nalawade-Media-Kit.pdf` (520.3 KB) with casting specs, 4 ad films, named plays, early TV, and *Chireband*; enriched Schema.org `Person` JSON-LD in `index.html`, `about/index.html`, and `work/index.html`.
+- Files: `src/data.js`, `src/components/Layout.jsx`, `src/components/SiteModalContext.jsx`, `src/components/BookingModal.jsx`, `src/components/ContactBand.jsx`, `src/components/MediaKitBand.jsx`, `src/components/AwardsLaurels.jsx`, `src/pages/Home.jsx`, `src/pages/About.jsx`, `src/pages/Work.jsx`, `src/pages/Credits.jsx`, `src/index.css`, `scripts/build-media-kit.mjs`, `public/Akash-Nalawade-Media-Kit.pdf`, `index.html`, `about/index.html`, `work/index.html`, `docs/TARGETS.md`, `docs/DONE.md` (removed unused `src/components/VideoShowreel.jsx`)
+- Result: Zero redundant project/award blocks across pages, clear showcase for brand/ad film sponsors, unobstructed footer studio credit, one-tap Move to Top, and crisp 60fps editorial motion with no WebGL overhead.
+
 ## 2026-12-12 — Awards Laurels, PR Media Kit PDF, Showreel Video Modal & Official Enquiry CTA
 
 - What:
