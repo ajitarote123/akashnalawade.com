@@ -35,6 +35,8 @@ export const links = {
   rivanawayaliBms:
     'https://in.bookmyshow.com/movies/sathupally/rivanawayali/ET00326245',
   rivanawayaliTrailer: 'https://www.youtube.com/watch?v=Lxm0MdVyMpw',
+  starPravahYouTube: 'https://www.youtube.com/@StarPravah',
+  hotstar: 'https://www.hotstar.com/',
 }
 
 export const studio = {
@@ -121,6 +123,7 @@ export const works = [
       'Star Pravah Parivar Puraskar, Best Siblings (2022)',
     ],
     costars: 'Sunil Barve, Nandita Patkar, Komal Kumbhar, Amey Barve, Akash Shinde',
+    videoId: 'sahkutumb-promo',
   },
   {
     slug: 'sadhi-manasa',
@@ -146,6 +149,7 @@ export const works = [
       'Romantic family drama',
     ],
     costars: 'Shivani Baokar, Supriya Pathare, Pandharinath Kamble, Pankaj Khamkar',
+    videoId: 'sadhi-manasa-promo',
   },
 ]
 
@@ -178,6 +182,7 @@ export const films = [
       'Directed by Dr. Dineshkumar Kadam',
     ],
     note: 'Released theatrically on 8 April 2022. Screenplay by Sanjay Pawar based on a story by Prof. Rajan Gavas.',
+    videoId: 'rivanawayali-trailer',
   },
 ]
 
@@ -207,6 +212,124 @@ export const appearances = [
     href: links.sadhiLaunch,
   },
 ]
+
+export const awards = [
+  {
+    id: 'mata-sanman-2022',
+    year: '2022',
+    award: 'MATA Sanman',
+    awardMr: 'मटा सन्मान २०२२',
+    category: 'Best Supporting Actor',
+    categoryMr: 'सर्वोत्कृष्ट साहाय्यक अभिनेता',
+    work: 'Sahkutumb Sahaparivar',
+    role: 'Prashant “Pashya” More',
+    venue: 'Kalidas Auditorium, Mumbai',
+    href: links.mataSanman,
+    sourceLabel: 'Maharashtra Times / Filmibeat',
+  },
+  {
+    id: 'star-pravah-2022',
+    year: '2022',
+    award: 'Star Pravah Parivar Puraskar',
+    awardMr: 'स्टार प्रवाह परिवार पुरस्कार २०२२',
+    category: 'Best Siblings',
+    categoryMr: 'सर्वोत्कृष्ट भावंडं',
+    work: 'Sahkutumb Sahaparivar',
+    role: 'More household brothers',
+    venue: 'Star Pravah Annual Awards',
+    href: links.sahkutumb,
+    sourceLabel: 'Star Pravah / Wikipedia',
+  },
+]
+
+export const videos = [
+  {
+    id: 'sadhi-manasa-promo',
+    youtubeId: '-Zn8ZhsqykU',
+    title: 'Sadhi Manasa — Title Song & Montage',
+    titleMr: 'साधी माणसं — शीर्षकगीत व झलक',
+    project: 'Sadhi Manasa',
+    channel: 'Star Pravah',
+    year: '2024',
+    kind: 'Serial Highlight',
+    poster: '/images/work-sadhi-manasa.jpg',
+    posterAlt: 'Akash Nalawade in a look from the Sadhi Manasa years',
+    caption: 'Lead pairing of Satya and Meera on Star Pravah, featuring Akash Nalawade and Shivani Baokar.',
+  },
+  {
+    id: 'sahkutumb-promo',
+    youtubeId: '1tF22aB2osc',
+    title: 'Sahkutumb Sahaparivar — Broadcast Promo',
+    titleMr: 'सहकुटुंब सहपरिवार — प्रोमो',
+    project: 'Sahkutumb Sahaparivar',
+    channel: 'Star Pravah',
+    year: '2020–23',
+    kind: 'Serial Promo',
+    poster: '/images/work-sahkutumb.jpg',
+    posterAlt: 'Akash Nalawade with Komal Kumbhar in Sahkutumb Sahaparivar',
+    caption: 'Teaser promo from Star Pravah’s 1,000-episode family drama featuring the More household.',
+  },
+  {
+    id: 'rivanawayali-trailer',
+    youtubeId: 'Lxm0MdVyMpw',
+    title: 'Rivanawayali — Official Trailer',
+    titleMr: 'रिवणावायली — अधिकृत ट्रेलर',
+    project: 'Rivanawayali',
+    channel: 'Marathi Cinema',
+    year: '2022',
+    kind: 'Feature Trailer',
+    poster: '/images/work-rivanawayali.jpg',
+    posterAlt: 'Theatrical poster of Marathi feature film Rivanawayali',
+    caption: 'Official trailer for Dr. Dineshkumar Kadam’s social drama featuring Akash Nalawade as Rajesh Deshpande.',
+  },
+]
+
+export const mediaKit = {
+  href: '/Akash-Nalawade-Media-Kit.pdf',
+  filename: 'Akash-Nalawade-PR-Casting-Kit.pdf',
+  title: 'PR & Casting Media Kit',
+  titleMr: 'पीआर आणि कास्टिंग मीडिया किट',
+  format: '2-Page A4 PDF',
+  sizeLabel: 'Printable Dossier',
+  updated: 'December 2026',
+  includes: [
+    'Biography & Lalit Kala Kendra training',
+    'High-resolution portraits & looks',
+    'Television, film & theatre credits',
+    'MATA Sanman & Star Pravah laurels',
+    'Direct press & appearance channels',
+  ],
+}
+
+export const booking = {
+  // Add E.164 digits (e.g. '9198XXXXXXXX') when an official WhatsApp Business number is approved
+  whatsappNumber: '',
+  email: site.email,
+  instagram: site.instagram,
+  instagramHandle: site.instagramHandle,
+  inquiryTypes: [
+    {
+      id: 'appearance',
+      label: 'Public Appearance',
+      subject: 'Public Appearance Enquiry — Akash Nalawade',
+    },
+    {
+      id: 'brand',
+      label: 'Brand Association',
+      subject: 'Brand Association Enquiry — Akash Nalawade',
+    },
+    {
+      id: 'casting',
+      label: 'Casting & Scripts',
+      subject: 'Casting Enquiry — Akash Nalawade',
+    },
+    {
+      id: 'press',
+      label: 'Press & Media',
+      subject: 'Press & Media Enquiry — Akash Nalawade',
+    },
+  ],
+}
 
 export const gallery = [
   {

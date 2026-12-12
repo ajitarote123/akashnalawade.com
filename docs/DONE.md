@@ -2,6 +2,16 @@
 
 Newest first. Agents append here after each finished task.
 
+## 2026-12-12 — Awards Laurels, PR Media Kit PDF, Showreel Video Modal & Official Enquiry CTA
+
+- What:
+  - **Golden Awards Laurels Showcase**: Added `awards` to `src/data.js` and created `src/components/AwardsLaurels.jsx` with bespoke antique-gold SVG laurel wreaths highlighting the **MATA Sanman 2022** (*Best Supporting Actor*, *Sahkutumb Sahaparivar*) and **Star Pravah Parivar Puraskar 2022** (*Best Siblings*, *Sahkutumb Sahaparivar*), rendered on both Home (`/`) and About (`/about/`).
+  - **Downloadable PR & Casting Media Kit (PDF)**: Created `scripts/build-media-kit.mjs` (`npm run media-kit`) generating a two-page A4 editorial PDF (`public/Akash-Nalawade-Media-Kit.pdf`) containing high-resolution aspect-cropped portraits, Marathi & English dossier, verified awards, complete screen/stage filmography, and clickable management links. Added `src/components/MediaKitBand.jsx` and one-click download buttons across Home, About, Work, and the Enquiries modal, plus `MediaObject` JSON-LD entries in `index.html` and `work/index.html`.
+  - **Lightweight Responsive Video Showreel & Modal**: Added verified YouTube clips (`videos` in `src/data.js`: *Sadhi Manasa* title song/montage `-Zn8ZhsqykU`, *Sahkutumb Sahaparivar* broadcast promo `1tF22aB2osc`, and *Rivanawayali* official trailer `Lxm0MdVyMpw`) with local poster thumbnails and `src/components/VideoShowreel.jsx` + `src/components/VideoModal.jsx` (16:9 `youtube-nocookie.com` embed mounted strictly on click, plus clip switcher and direct YouTube/Star Pravah fallback links). Triggerable from Home and directly from each credit block on Work (`/work/`).
+  - **Floating Official Enquiries & WhatsApp-Ready Booking Modal**: Built `src/components/BookingModal.jsx`, `src/components/SiteModalContext.jsx`, and the floating `Events & Enquiries` CTA in `src/components/Layout.jsx` (also wired into `ContactBand.jsx` and About's `#enquire` block). Lets event organizers, brand sponsors, and casting directors compose structured enquiries routed to `an.events.collaboration@gmail.com` (`mailto:` + 1-click clipboard copy) or Instagram (`@akash_nalawade_official`), with a ready `booking.whatsappNumber` slot in `src/data.js` that activates `wa.me` WhatsApp Business chat automatically once a public number is supplied.
+- Files: `src/data.js`, `src/components/SiteModalContext.jsx`, `src/components/AwardsLaurels.jsx`, `src/components/VideoShowreel.jsx`, `src/components/VideoModal.jsx`, `src/components/MediaKitBand.jsx`, `src/components/BookingModal.jsx`, `src/components/Layout.jsx`, `src/components/ContactBand.jsx`, `src/pages/Home.jsx`, `src/pages/About.jsx`, `src/pages/Work.jsx`, `src/index.css`, `scripts/build-media-kit.mjs`, `public/Akash-Nalawade-Media-Kit.pdf`, `public/sitemap.xml`, `index.html`, `work/index.html`, `package.json`, `docs/TARGETS.md`, `docs/DONE.md`
+- Result: Casting directors, event organizers, media houses, and fans gain instant access to awards laurels, an inline promo/trailer player without heavy page-load embeds, a printable 2-page PDF media kit, and a structured management enquiry drawer across desktop and 320px+ mobile screens.
+
 ## 2026-11-23 — Etora Web Studio Footer Credit
 
 - What:

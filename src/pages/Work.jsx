@@ -1,8 +1,11 @@
 import ContactBand from '../components/ContactBand'
 import Ext from '../components/Ext'
+import MediaKitBand from '../components/MediaKitBand'
+import { useSiteModals } from '../components/SiteModalContext'
 import { films, links, site, works } from '../data'
 
 export default function Work() {
+  const { openVideo } = useSiteModals()
   return (
     <>
       <section className="page-hero">
@@ -72,6 +75,20 @@ export default function Work() {
                 </li>
               </ul>
               <p className="note">{show.note}</p>
+              {show.videoId && (
+                <div className="work-actions">
+                  <button
+                    type="button"
+                    className="btn btn-ghost btn-watch"
+                    onClick={() => openVideo(show.videoId)}
+                  >
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+                      <path d="M8 5.5v13l11-6.5-11-6.5Z" />
+                    </svg>
+                    Watch promo / highlight
+                  </button>
+                </div>
+              )}
             </div>
           </article>
         ))}
@@ -128,6 +145,20 @@ export default function Work() {
                 </li>
               </ul>
               <p className="note">{film.note}</p>
+              {film.videoId && (
+                <div className="work-actions">
+                  <button
+                    type="button"
+                    className="btn btn-ghost btn-watch"
+                    onClick={() => openVideo(film.videoId)}
+                  >
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+                      <path d="M8 5.5v13l11-6.5-11-6.5Z" />
+                    </svg>
+                    Watch official trailer
+                  </button>
+                </div>
+              )}
             </div>
           </article>
         ))}
@@ -168,6 +199,8 @@ export default function Work() {
           </div>
         </article>
       </section>
+
+      <MediaKitBand />
 
       <ContactBand />
     </>

@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://akashnalawade.com/</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://akashnalawade.com/about/</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -45,7 +45,7 @@
   </url>
   <url>
     <loc>https://akashnalawade.com/work/</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -57,6 +57,11 @@
       <image:loc>https://akashnalawade.com/images/work-sadhi-manasa.jpg</image:loc>
       <image:title>Sadhi Manasa - Satya (Akash Nalawade)</image:title>
       <image:caption>Akash Nalawade as Satya in Star Pravah serial Sadhi Manasa</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://akashnalawade.com/images/work-rivanawayali.jpg</image:loc>
+      <image:title>Rivanawayali - Rajesh Deshpande (Akash Nalawade)</image:title>
+      <image:caption>Theatrical poster of Marathi feature film Rivanawayali</image:caption>
     </image:image>
   </url>
   <url>

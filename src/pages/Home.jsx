@@ -1,5 +1,8 @@
+import AwardsLaurels from '../components/AwardsLaurels'
 import Ext from '../components/Ext'
-import { faqs, links, site, works } from '../data'
+import MediaKitBand from '../components/MediaKitBand'
+import VideoShowreel from '../components/VideoShowreel'
+import { faqs, links, mediaKit, site, works } from '../data'
 
 export default function Home() {
   return (
@@ -35,6 +38,13 @@ export default function Home() {
             </a>
             <a className="btn btn-ghost" href="/about/">
               About Akash
+            </a>
+            <a
+              className="btn btn-ghost"
+              href={mediaKit.href}
+              download={mediaKit.filename}
+            >
+              Media Kit (PDF)
             </a>
           </div>
           <dl className="stats">
@@ -109,6 +119,20 @@ export default function Home() {
         </p>
       </section>
 
+      <VideoShowreel />
+
+      <section className="section laurels-section" id="awards">
+        <div className="section-head">
+          <h2>Honours &amp; recognition</h2>
+          <p>
+            Verified television awards recognising his breakthrough portrayal of
+            Prashant “Pashya” More in{' '}
+            <Ext href={links.sahkutumb}>Sahkutumb Sahaparivar</Ext>.
+          </p>
+        </div>
+        <AwardsLaurels />
+      </section>
+
       <section className="quote-band">
         <blockquote>
           “Pashya received a lot of love. That role took me into people’s
@@ -116,6 +140,8 @@ export default function Home() {
         </blockquote>
         <cite>Akash Nalawade, on taking the lead in Sadhi Manasa</cite>
       </section>
+
+      <MediaKitBand />
 
       <section className="section faq-section" id="faq">
         <div className="section-head">

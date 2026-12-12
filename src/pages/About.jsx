@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useState } from 'react'
+import AwardsLaurels from '../components/AwardsLaurels'
 import Ext from '../components/Ext'
-import { appearances, facts, gallery, links, site, timeline } from '../data'
+import { useSiteModals } from '../components/SiteModalContext'
+import { appearances, facts, gallery, links, mediaKit, site, timeline } from '../data'
 
 export default function About() {
   const [activeImageIndex, setActiveImageIndex] = useState(null)
+  const { openBooking } = useSiteModals()
 
   const closeLightbox = useCallback(() => {
     setActiveImageIndex(null)
@@ -189,7 +192,8 @@ export default function About() {
           <h2>Recognition</h2>
           <p>Awards and the first lead, as reported.</p>
         </div>
-        <div className="timeline">
+        <AwardsLaurels compact />
+        <div className="timeline recognition-timeline">
           {appearances.map((item) => (
             <article key={`${item.year}-${item.title}`}>
               <time>{item.year}</time>
@@ -211,6 +215,18 @@ export default function About() {
           For public appearances and brand associations, write to{' '}
           <a href={site.emailHref}>{site.email}</a>.
         </p>
+        <div className="actions">
+          <button type="button" className="btn btn-primary" onClick={openBooking}>
+            Direct Enquiry
+          </button>
+          <a
+            className="btn btn-ghost"
+            href={mediaKit.href}
+            download={mediaKit.filename}
+          >
+            PR &amp; Casting Kit (PDF)
+          </a>
+        </div>
       </section>
 
       {activeImageIndex !== null && (
