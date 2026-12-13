@@ -60,6 +60,7 @@ The site is final when a phone-sized browser and a crawler can both use it well:
 - [ ] Subset or self-host fonts; avoid unused Google Font weights
 - [ ] Compress hero/og images (WebP/AVIF) with width `srcset` if photos are added
 - [x] Confirm JS bundle stays acceptable for a 3-page brochure (split only if needed)
+- [x] Content-hash versioning for static assets/pages (`version.json`, `?v=` cache-busting, stale-tab watcher) and Apache cache headers in `.htaccess`
 
 ## Launch
 

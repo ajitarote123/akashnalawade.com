@@ -24,7 +24,7 @@ npm run dev
 
 1. `npm run build`
 2. Upload **everything inside** `dist/` (not the folder itself) into `public_html` (or the domain document root).
-3. Keep folder structure: `index.html`, `about/`, `work/`, `terms/`, `credits/`, `sitemap/`, `assets/`, `images/`, `robots.txt`, `sitemap.xml`, `.htaccess`.
+3. Keep folder structure: `index.html`, `about/`, `work/`, `terms/`, `credits/`, `sitemap/`, `assets/`, `images/`, `robots.txt`, `sitemap.xml`, `version.json`, `.htaccess`.
 
 Apache will serve each folder as a real directory. This is a multi-page static build, so PHP or Node is not needed.
 

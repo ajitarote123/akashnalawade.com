@@ -1,4 +1,5 @@
 import { mediaKit } from '../data'
+import { assetUrl } from '../version'
 
 export default function MediaKitBand({ id = 'media-kit', compact = false }) {
   return (
@@ -30,14 +31,14 @@ export default function MediaKitBand({ id = 'media-kit', compact = false }) {
         <div className="kit-actions">
           <a
             className="btn btn-primary"
-            href={mediaKit.href}
+            href={assetUrl(mediaKit.href)}
             download={mediaKit.filename}
           >
             Download PDF
           </a>
           <a
             className="btn btn-ghost"
-            href={mediaKit.href}
+            href={assetUrl(mediaKit.href)}
             target="_blank"
             rel="noopener noreferrer"
           >

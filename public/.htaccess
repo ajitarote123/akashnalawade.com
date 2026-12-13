@@ -9,4 +9,49 @@ ErrorDocument 404 /404.html
   RewriteRule ^terms$ /terms/ [R=301,L]
   RewriteRule ^credits$ /credits/ [R=301,L]
   RewriteRule ^sitemap$ /sitemap/ [R=301,L]
+
+  # Mark ?v=... versioned static assets for immutable caching
+  RewriteCond %{QUERY_STRING} (^|&)v=[A-Za-z0-9_-]+(&|$)
+  RewriteRule \.(?:jpe?g|png|webp|avif|gif|svg|ico|pdf|woff2?)$ - [E=ASSET_VERSIONED:1]
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType application/json "access plus 0 seconds"
+  ExpiresByType application/xml "access plus 0 seconds"
+  ExpiresByType text/xml "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+</IfModule>
+
+<IfModule mod_headers.c>
+  # HTML pages and version manifest must always revalidate with origin
+  <FilesMatch "\.(html|htm)$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+    Header set Pragma "no-cache"
+    Header set Expires "0"
+  </FilesMatch>
+
+  <FilesMatch "^version\.json$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+    Header set Pragma "no-cache"
+    Header set Expires "0"
+  </FilesMatch>
+
+  <FilesMatch "^(sitemap\.xml|robots\.txt)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+
+  # Vite-hashed JS and CSS bundles under /assets/
+  <FilesMatch "\.(js|mjs|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # Static media & PDFs: immutable when versioned (?v=...), revalidated otherwise
+  <FilesMatch "\.(jpe?g|png|webp|avif|gif|svg|ico|pdf|woff2?)$">
+    Header set Cache-Control "public, max-age=3600, must-revalidate" env=!ASSET_VERSIONED
+    Header set Cache-Control "public, max-age=31536000, immutable" env=ASSET_VERSIONED
+  </FilesMatch>
 </IfModule>

@@ -2,6 +2,16 @@
 
 Newest first. Agents append here after each finished task.
 
+## 2026-12-13 — Asset & Web Page Versioning + Apache Cache Control
+
+- What:
+  - **Build-Time Content-Hash Versioning (`scripts/versioning.mjs`, `vite.config.js`)**: Added deterministic SHA-256 content-hash versioning for all static assets in `public/` (`images/*`, `favicon.svg`, `Akash-Nalawade-Media-Kit.pdf`) via `?v=<8-char-hash>` and a deterministic site/page build version (`v-<10-char-hash>`) stamped into every HTML page's `<meta name="site-version">` and emitted to `dist/version.json`.
+  - **Hydration-Safe Versioned Asset URLs (`src/version.js`)**: Created `assetUrl()` backed by `virtual:site-version` so both Vite client bundles and `scripts/prerender.mjs` SSR output emit identical versioned URLs (`Home.jsx`, `About.jsx`, `Work.jsx`, `Credits.jsx`, `MediaKitBand.jsx`, `BookingModal.jsx`, plus HTML `favicon.svg`, `og:image`, and `twitter:image`).
+  - **Automatic Stale-Tab & Cache Detection (`src/version.js`, `src/main.jsx`)**: Added `startVersionWatcher()` to fetch `/version.json` (`cache: 'no-store'`) on load, tab focus (`visibilitychange`), bfcache restore (`pageshow`), and preload errors, automatically reloading once (guarded via `sessionStorage` and deferred while modals are open) when a newer build is live.
+  - **Apache Cache-Control & Expires Headers (`public/.htaccess`)**: Configured `mod_headers` and `mod_expires` so HTML pages (`*.html`) and `version.json` always revalidate (`no-cache, no-store, must-revalidate`), `sitemap.xml`/`robots.txt` use `no-cache, must-revalidate`, Vite-hashed `/assets/*.js|css` and `?v=`-versioned media/PDFs use 1-year `immutable` caching, and unversioned media revalidates after 1 hour.
+- Files: `scripts/versioning.mjs`, `vite.config.js`, `src/version.js`, `src/main.jsx`, `src/pages/Home.jsx`, `src/pages/About.jsx`, `src/pages/Work.jsx`, `src/pages/Credits.jsx`, `src/components/MediaKitBand.jsx`, `src/components/BookingModal.jsx`, `public/.htaccess`, `README.md`, `docs/TASKS.md`, `docs/TARGETS.md`, `docs/DONE.md`
+- Result: Returning visitors and open tabs receive updated HTML, JS, CSS, portraits, OG previews, and Media Kit PDFs immediately upon publish without needing a manual hard refresh.
+
 ## 2026-12-12 — Phase 5: Ad Films, IG Casting Archive Integration, De-duplication, Floating Dock & Lightweight Motion
 
 - What:

@@ -1,5 +1,6 @@
 import Ext from '../components/Ext'
 import { site, studio } from '../data'
+import { assetUrl } from '../version'
 
 export default function Credits() {
   return (
@@ -39,7 +40,7 @@ export default function Credits() {
             className="studio-brand"
           >
             <img
-              src={studio.logo}
+              src={assetUrl(studio.logo)}
               alt={`${studio.name} Monogram`}
               width="44"
               height="44"

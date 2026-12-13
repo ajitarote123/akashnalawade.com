@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import Ext from './Ext'
 import { booking, mediaKit, site } from '../data'
+import { assetUrl } from '../version'
 
 export default function BookingModal({ isOpen, initialType = 'appearance', onClose }) {
   const [selectedType, setSelectedType] = useState(initialType || booking.inquiryTypes[0].id)
@@ -165,7 +166,7 @@ export default function BookingModal({ isOpen, initialType = 'appearance', onClo
             </p>
             <p>
               <strong>Casting sheet:</strong>{' '}
-              <a href={mediaKit.href} download={mediaKit.filename}>
+              <a href={assetUrl(mediaKit.href)} download={mediaKit.filename}>
                 Download PR &amp; Casting Media Kit (PDF) ↓
               </a>
             </p>

@@ -12,6 +12,7 @@ import {
   theatrePlays,
   works,
 } from '../data'
+import { assetUrl } from '../version'
 
 export default function Work() {
   const { openVideo, openBooking } = useSiteModals()
@@ -38,7 +39,7 @@ export default function Work() {
           <article className="work-block" key={show.slug} id={show.slug} data-reveal>
             <div className="poster">
               <img
-                src={show.image}
+                src={assetUrl(show.image)}
                 alt={show.imageAlt}
                 width="1200"
                 height="1500"
@@ -106,7 +107,7 @@ export default function Work() {
           <article className="work-block" key={film.slug} id={film.slug} data-reveal>
             <div className="poster">
               <img
-                src={film.image}
+                src={assetUrl(film.image)}
                 alt={film.imageAlt}
                 width="1200"
                 height="1500"
@@ -214,7 +215,7 @@ export default function Work() {
         <article className="work-block" id="theatre" data-reveal>
           <div className="poster">
             <img
-              src="/images/akash-temple.jpg"
+              src={assetUrl('/images/akash-temple.jpg')}
               alt="Akash Nalawade at a temple doorway"
               width="1200"
               height="1600"

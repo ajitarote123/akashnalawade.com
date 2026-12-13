@@ -4,6 +4,7 @@ import Ext from '../components/Ext'
 import MediaKitBand from '../components/MediaKitBand'
 import { useSiteModals } from '../components/SiteModalContext'
 import { adFilms, faqs, films, links, site, works } from '../data'
+import { assetUrl } from '../version'
 
 export default function Home() {
   const { openVideo, openBooking } = useSiteModals()
@@ -98,7 +99,7 @@ export default function Home() {
             }}
           >
             <img
-              src={site.images.hero}
+              src={assetUrl(site.images.hero)}
               alt={site.images.heroAlt}
               width="1200"
               height="1500"
@@ -127,7 +128,7 @@ export default function Home() {
             >
               <div className="card-media">
                 <img
-                  src={show.image}
+                  src={assetUrl(show.image)}
                   alt={show.imageAlt}
                   width="1200"
                   height="900"

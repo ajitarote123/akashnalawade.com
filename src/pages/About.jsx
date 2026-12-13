@@ -3,6 +3,7 @@ import AwardsLaurels from '../components/AwardsLaurels'
 import Ext from '../components/Ext'
 import { useSiteModals } from '../components/SiteModalContext'
 import { appearances, facts, gallery, links, site, timeline } from '../data'
+import { assetUrl } from '../version'
 
 export default function About() {
   const [activeImageIndex, setActiveImageIndex] = useState(null)
@@ -43,7 +44,7 @@ export default function About() {
       <section className="page-hero about-split">
         <div className="about-photo">
           <img
-            src={site.images.studio}
+            src={assetUrl(site.images.studio)}
             alt={site.images.studioAlt}
             width="1400"
             height="2330"
@@ -110,7 +111,7 @@ export default function About() {
               <div className="gallery-frame">
                 <img
                   className={`pose-${shot.pose}`}
-                  src={shot.src}
+                  src={assetUrl(shot.src)}
                   alt={shot.alt}
                   width="800"
                   height="1000"
@@ -161,7 +162,7 @@ export default function About() {
         <div className="family-panel">
           <figure className="couple-frame">
             <img
-              src={site.images.family}
+              src={assetUrl(site.images.family)}
               alt={site.images.familyAlt}
               width="765"
               height="1024"
@@ -262,7 +263,7 @@ export default function About() {
           >
             <img
               className="lightbox-img"
-              src={gallery[activeImageIndex].src}
+              src={assetUrl(gallery[activeImageIndex].src)}
               alt={gallery[activeImageIndex].alt}
             />
             <div className="lightbox-meta">
